@@ -23,17 +23,12 @@ interface Form {
         </p-float-label>
       </form>
 
-      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-        <button pButton type="button" (click)="populate()">Populate</button>
-
-        <button pButton type="button" (click)="clear()">Clear</button>
-      </div>
-
       <p>Form value: {{ this.form.controls.volume.value | json }}</p>
 
       <h3>Reproduction Steps</h3>
       <ol>
         <li>Manually delete the value from the input until it is empty.</li>
+        <li>Blur the input by clicking away.</li>
         <li>
           Observe that the FloatLabel remains floated above the input instead of returning to its
           original position.
@@ -63,14 +58,5 @@ export class App implements OnInit {
     this.form = this.fb.group<Form>({
       volume: this.fb.control<number | null>(7495),
     });
-  }
-
-  populate(): void {
-    this.form.patchValue({ volume: 7495 });
-  }
-
-  // works as expected
-  clear(): void {
-    this.form.patchValue({ volume: null });
   }
 }
