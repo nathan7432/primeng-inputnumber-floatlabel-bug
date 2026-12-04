@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputNumber } from 'primeng/inputnumber';
-import { ButtonDirective } from 'primeng/button';
 import { JsonPipe } from '@angular/common';
 
 interface Form {
@@ -10,7 +9,7 @@ interface Form {
 }
 
 @Component({
-  imports: [ReactiveFormsModule, FloatLabelModule, InputNumber, ButtonDirective, JsonPipe],
+  imports: [ReactiveFormsModule, FloatLabelModule, InputNumber, JsonPipe],
   selector: 'app-root',
   template: `
     <main style="padding: 2rem; max-width: 400px;">
